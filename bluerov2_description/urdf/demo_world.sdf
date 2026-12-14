@@ -1,0 +1,274 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="ocean">
+
+    <scene>
+      <grid>false</grid>
+    </scene>
+
+
+    <physics name="10ms" type="ode">
+      <max_step_size>0.01</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin
+      filename="ignition-gazebo-physics-system"
+      name="ignition::gazebo::systems::Physics">
+    </plugin>
+    <plugin
+      filename="ignition-gazebo-user-commands-system"
+      name="ignition::gazebo::systems::UserCommands">
+    </plugin>
+    <plugin
+      filename="ignition-gazebo-scene-broadcaster-system"
+      name="ignition::gazebo::systems::SceneBroadcaster">
+    </plugin>
+    <plugin
+      filename="ignition-gazebo-imu-system"
+      name="ignition::gazebo::systems::Imu">
+    </plugin>
+    <plugin
+      filename="ignition-gazebo-sensors-system"
+      name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin
+      filename="ignition-gazebo-buoyancy-system"
+      name="ignition::gazebo::systems::Buoyancy">
+      <graded_buoyancy>
+        <default_density>1000</default_density>
+        <density_change>
+          <above_depth>0</above_depth>
+          <density>1</density>
+        </density_change>
+      </graded_buoyancy>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="water_plane">
+      <static>true</static>
+      <pose>12 10 0 0 0 0</pose>
+      <link name="link">
+        <visual name="water_plane">
+          <geometry>
+            <plane>
+              <size>25 25</size>
+              <normal>0 0 1</normal>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0 0 1 0.5</ambient>
+            <diffuse>0 0 1 0.5</diffuse>
+            <specular>0 0 1 0.5</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Copilot-assisted change: 25 m interior pool with a floor at z=-3. -->
+    <model name="pool">
+      <static>true</static>
+      <link name="floor">
+        <pose>12 10 -3.1 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>25.4 25.4 0.2</size></box></geometry>
+          <material><ambient>0.35 0.38 0.4 1</ambient><diffuse>0.35 0.38 0.4 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>25.4 25.4 0.2</size></box></geometry>
+        </collision>
+      </link>
+      <link name="west_wall">
+        <pose>-0.6 10 -1 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.2 25 4</size></box></geometry>
+          <material><ambient>0.35 0.38 0.4 1</ambient><diffuse>0.35 0.38 0.4 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.2 25 4</size></box></geometry>
+        </collision>
+      </link>
+      <link name="east_wall">
+        <pose>24.6 10 -1 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.2 25 4</size></box></geometry>
+          <material><ambient>0.35 0.38 0.4 1</ambient><diffuse>0.35 0.38 0.4 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.2 25 4</size></box></geometry>
+        </collision>
+      </link>
+      <link name="south_wall">
+        <pose>12 -2.6 -1 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>25.4 0.2 4</size></box></geometry>
+          <material><ambient>0.35 0.38 0.4 1</ambient><diffuse>0.35 0.38 0.4 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>25.4 0.2 4</size></box></geometry>
+        </collision>
+      </link>
+      <link name="north_wall">
+        <pose>12 22.6 -1 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>25.4 0.2 4</size></box></geometry>
+          <material><ambient>0.35 0.38 0.4 1</ambient><diffuse>0.35 0.38 0.4 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>25.4 0.2 4</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Copilot-assisted change: gates span the water surface to the pool floor. -->
+    <model name="gate1">
+      <static>true</static>
+      <pose>5 0 -1.5 0 0 0</pose>
+
+      <link name="left_post">
+        <pose>0 -1.55 0 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </collision>
+      </link>
+
+      <link name="right_post">
+        <pose>0 1.55 0 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </collision>
+      </link>
+
+      <link name="top_bar">
+        <pose>0 0 1.45 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </collision>
+      </link>
+
+      <link name="bottom_bar">
+        <pose>0 0 -1.45 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </collision>
+      </link>
+    </model>    
+    
+    <model name="gate2">
+      <static>true</static>
+      <pose>15 10 -1.5 0 0 0</pose>
+
+      <link name="left_post">
+        <pose>0 -1.55 0 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </collision>
+      </link>
+
+      <link name="right_post">
+        <pose>0 1.55 0 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </collision>
+      </link>
+
+      <link name="top_bar">
+        <pose>0 0 1.45 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </collision>
+      </link>
+
+      <link name="bottom_bar">
+        <pose>0 0 -1.45 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </collision>
+      </link>
+    </model>  
+
+    <model name="gate">
+      <static>true</static>
+      <!-- Copilot-assisted change: move the far gate inside the pool. -->
+      <pose>23 20 -1.5 0 0 0</pose>
+
+      <link name="left_post">
+        <pose>0 -1.55 0 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </collision>
+      </link>
+
+      <link name="right_post">
+        <pose>0 1.55 0 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 0.1 3</size></box></geometry>
+        </collision>
+      </link>
+
+      <link name="top_bar">
+        <pose>0 0 1.45 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </collision>
+      </link>
+
+      <link name="bottom_bar">
+        <pose>0 0 -1.45 0 0 0</pose>
+        <visual name="visual">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>0.1 3.2 0.1</size></box></geometry>
+        </collision>
+      </link>
+    </model>  
+
+  </world>
+</sdf>

@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>bluerov_rl</name>
+  <version>0.0.0</version>
+  <description>TODO: Package description</description>
+  <maintainer email="andrew@todo.todo">andrew</maintainer>
+  <license>TODO: License declaration</license>
+
+  <!-- Copilot-assisted change: RL, mapping, launch and bridge dependencies. -->
+  <depend>rclpy</depend>
+  <depend>bluerov_interfaces</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>sensor_msgs_py</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>rtabmap_launch</exec_depend>
+  <exec_depend>rtabmap_slam</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <depend>nav_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>mavros_msgs</depend>
+  <depend>ros_gz_interfaces</depend>
+
+  <exec_depend>bluerov2_description</exec_depend>
+  <exec_depend>bluerov2_control</exec_depend>
+  <exec_depend>simple_launch</exec_depend>
+  <exec_depend>pose_to_tf</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>slider_publisher</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -1,0 +1,6 @@
+# Copilot-assisted: acknowledge the exact pose goal assigned to an RL action.
+int8[3] action
+---
+bool accepted
+string message
+geometry_msgs/PoseStamped goal

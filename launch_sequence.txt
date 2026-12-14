@@ -1,0 +1,64 @@
+ros2 launch bluerov_rl world_launch.py
+
+ros2 launch bluerov2_control cascaded_pids_launch.py rviz:=false
+
+
+
+Mapping Application
+# Terminal 1
+ros2 launch bluerov_rl world_launch.py ping360:=true
+
+# Terminal 2
+ros2 launch bluerov2_control cascaded_pids_launch.py sliders:=false rviz:=false
+
+# Terminal 3: hold the ROV underwater
+ros2 topic pub -r 10 /bluerov2/cmd_pose geometry_msgs/msg/PoseStamped \
+  "{header: {frame_id: 'world'}, pose: {position: {x: 1.0, y: 0.0, z: -1.0}, orientation: {w: 1.0}}}"
+
+# Terminal 4
+ros2 launch bluerov_rl ping360_mapping_launch.py
+
+
+For RL Simulation
+
+RL Bridge
+ros2 launch bluerov_rl world_launch.py
+ros2 launch bluerov_rl rl_control_launch.py rviz:=false
+
+########################################################################
+With mapping enabled:
+ros2 launch bluerov_rl world_launch.py ping360:=true
+ros2 launch bluerov_rl rl_control_launch.py rviz:=false
+ros2 launch bluerov_rl ping360_mapping_launch.py
+
+Command
+ros2 topic pub --once /rl_command std_msgs/msg/Int8MultiArray \
+  "{data: [1, 0, 1]}"
+##Change [(1= forward 1m, 0 = no movement, -1 backwards 1m), (1 = left 1m, 0= no movement, -1= right 1m), (1= yaw left 45*, 0= no movement, -1= yaw right 45*)] 
+## This reduces action space to 9 possible actions.
+########################################################################
+
+##Shows state of /collision topic false or true for RL node. 
+ros2 topic echo /bluerov2/collision
+
+##Shows current state as a Cartesian location
+ros2 topic echo --once --qos-durability transient_local /state_locations
+ros2 topic echo /state_location
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+Running a DQN in headless environment
+
+cd /home/andrew/ros2_humble/ros2_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+export PYTHONPATH="$PWD/.bluerov-python:$PYTHONPATH"
+export ROS_DOMAIN_ID=190
+export CUDA_VISIBLE_DEVICES=-1
+export TF_NUM_INTEROP_THREADS=1 TF_NUM_INTRAOP_THREADS=1
+ros2 run bluerov_agent rl_agent --ros-args -p managed_environment:=true
+
+Does not start a training loop
+
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+Run with LLM
+ros2 launch bluerov_ollama ollama_gazebo_launch.py
