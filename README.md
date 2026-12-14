@@ -1,5 +1,5 @@
 # BlueROV2 ROS 2
-
+From CentraleNantesROV github repository containing Xacros, environment, and control code, edited to run LLM and RQN Control Nodes
 <!-- Copilot-assisted change: point to this workspace's simulation guide. -->
 For this workspace's grouped packages, ocean launch, and controller setup, see
 [bluerov_rl/README.md](bluerov_rl/README.md).
